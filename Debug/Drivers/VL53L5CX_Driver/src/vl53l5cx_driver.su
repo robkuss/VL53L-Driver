@@ -1,0 +1,4 @@
+../Drivers/VL53L5CX_Driver/src/vl53l5cx_driver.c:38:6:VL53L5CX_Initialize	16	static
+../Drivers/VL53L5CX_Driver/src/vl53l5cx_driver.c:54:6:VL53L5CX_Start_Ranging	16	static
+../Drivers/VL53L5CX_Driver/src/vl53l5cx_driver.c:61:6:VL53L5CX_Get_Ranging_Data	16	static
+../Drivers/VL53L5CX_Driver/src/vl53l5cx_driver.c:69:6:VL53L5CX_Print_Ranging_Data	40	static
