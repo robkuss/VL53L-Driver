@@ -20,7 +20,7 @@
 
 // Defines
 #define VL53L5CX_MM_MIN 20
-#define VL53L5CX_MM_MAX 4000
+#define VL53L5CX_MM_MAX 337
 #define VL53L5CX_NO_TARGET 9999
 
 // Variables
@@ -68,21 +68,35 @@ void VL53L5CX_Get_Ranging_Data(
 
 void VL53L5CX_Print_Ranging_Data(VL53L5CX_Configuration *p_def, VL53L5CX_ResultsData *p_results) {
   uint8_t i, j;
-  int index;
+  int index, temp;
   unsigned int value;
   unsigned char brightness;
 
+  // Populate the result matrix with the mm values from the ToF sensor
   for (i = 0; i < side_length; ++i) {
 	for (j = 0; j < side_length; ++j) {
 	  index = (i << 3) + j;
 	  if (p_results->nb_target_detected[index] > 0) {
-		pixel_matrix[i][j] = p_results->distance_mm[index];
+	    pixel_matrix[side_length - j - 1][i] = p_results->distance_mm[index];
 	  } else {
-		pixel_matrix[i][j] = VL53L5CX_NO_TARGET;
+	    pixel_matrix[side_length - j - 1][i] = VL53L5CX_NO_TARGET;
 	  }
 	}
   }
 
+  /*
+  // Mirror the matrix horizontally
+  for (i = 0; i < side_length; ++i) {
+    for (j = 0; j < side_length / 2; ++j) {
+      // Swap the elements in each row
+      temp = pixel_matrix[i][j];
+      pixel_matrix[i][j] = pixel_matrix[i][side_length - j - 1];
+      pixel_matrix[i][side_length - j - 1] = temp;
+    }
+  }
+  */
+
+  // Map the mm values to greyscale values
   for (i = 0; i < side_length; ++i) {
 	for (j = 0; j < side_length; ++j) {
 	  value = pixel_matrix[i][j];

@@ -1,7 +1,0 @@
-../Core/Src/platform.c:18:9:RdByte	1
-../Core/Src/platform.c:36:9:WrByte	1
-../Core/Src/platform.c:52:9:WrMulti	1
-../Core/Src/platform.c:63:9:RdMulti	1
-../Core/Src/platform.c:79:9:Reset_Sensor	1
-../Core/Src/platform.c:96:6:SwapBuffer	2
-../Core/Src/platform.c:115:9:WaitMs	1
