@@ -62,8 +62,8 @@ all: main-build
 main-build: SWTP_TOF.elf secondary-outputs
 
 # Tool invocations
-SWTP_TOF.elf SWTP_TOF.map: $(OBJS) $(USER_OBJS) C:\Users\rober\OneDrive\Uni\SWTP\tof\STM32G474RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "SWTP_TOF.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\rober\OneDrive\Uni\SWTP\tof\STM32G474RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="SWTP_TOF.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+SWTP_TOF.elf SWTP_TOF.map: $(OBJS) $(USER_OBJS) C:\Users\49179\OneDrive\Uni\SWTP\vl53l-driver-project\STM32G474RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "SWTP_TOF.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\49179\OneDrive\Uni\SWTP\vl53l-driver-project\STM32G474RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="SWTP_TOF.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
