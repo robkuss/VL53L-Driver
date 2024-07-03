@@ -1,3 +1,3 @@
 [submodule "Lib"]
 	path = Lib
-	url = git@git.thm.de:micro-citicar/swtp-czekansky-ss24/stations/tof-station/vl53l-driver-project.git
+	url = git@git.thm.de:micro-citicar/swtp-czekansky-ss24/drivers/vl53l-driver.git
