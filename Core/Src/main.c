@@ -22,7 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
-#include "../../Drivers/VL53L5CX_Driver/inc/vl53l5cx_driver.h"
+#include "vl53l5cx_driver.h"
 
 /* USER CODE END Includes */
 
@@ -168,13 +168,9 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    if (vl53l5cx_int > 0) {
-      vl53l5cx_int = 0;
+	VL53L5CX_Get_Single_Ranging_Data(&Dev, &Results);
 
-      VL53L5CX_Get_Ranging_Data(&Dev, &Results);
-      VL53L5CX_Print_Ranging_Data(&Dev, &Results);
-    }
-
+    VL53L5CX_Print_Ranging_Data(&Dev, &Results);
     HAL_Delay(500);
   }
 

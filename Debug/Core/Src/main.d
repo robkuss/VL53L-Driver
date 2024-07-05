@@ -28,7 +28,7 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h \
- ../Core/Src/../../Drivers/VL53L5CX_Driver/inc/vl53l5cx_driver.h \
+ ../Lib/inc/vl53l5cx_driver.h \
  C:/Users/49179/OneDrive/Uni/SWTP/vl53l-driver-project/Drivers/VL53L5CX_ULD_API/../VL53L5CX_ULD_API/Inc/vl53l5cx_api.h \
  ../Core/Inc/platform.h
 ../Core/Inc/main.h:
@@ -61,6 +61,6 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_pwr_ex.h:
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h:
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h:
-../Core/Src/../../Drivers/VL53L5CX_Driver/inc/vl53l5cx_driver.h:
+../Lib/inc/vl53l5cx_driver.h:
 C:/Users/49179/OneDrive/Uni/SWTP/vl53l-driver-project/Drivers/VL53L5CX_ULD_API/../VL53L5CX_ULD_API/Inc/vl53l5cx_api.h:
 ../Core/Inc/platform.h:
