@@ -168,9 +168,12 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	VL53L5CX_Get_Single_Ranging_Data(&Dev, &Results);
+	if (vl53l5cx_int > 0) {
+	  vl53l5cx_int = 0;
+	  VL53L5CX_Get_Ranging_Data(&Dev, &Results);
+	  VL53L5CX_Print_Ranging_Data(0, &Dev, &Results);
+	}
 
-    VL53L5CX_Print_Ranging_Data(&Dev, &Results);
     HAL_Delay(500);
   }
 
