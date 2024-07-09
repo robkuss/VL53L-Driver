@@ -49,7 +49,13 @@ The VL53L5CX ToF sensor uses the following pins for communication:
 
 ## Functionalities
 
-Here is a brief overview of the key functionalities provided by the VL53L5CX driver:
+Here is a brief overview of the key functionalities provided by the VL53L5CX driver.
+The following function heads are contained within `Lib/Inc/vl53l5cx_driver.h`.
+They can simply be included with
+```c
+  include "vl53l5cx_driver.h"
+```
+You can find an example project to test basic ranging in the `Core/Src/main.c` source file.
 
 ### Initialization
 
