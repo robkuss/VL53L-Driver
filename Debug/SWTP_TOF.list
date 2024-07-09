@@ -1383,11 +1383,11 @@ int main(void)
  8000ff2:	2301      	movs	r3, #1
  8000ff4:	e036      	b.n	8001064 <main+0xc4>
 
-  VL53L5CX_Initialize(&Dev, VL53L5CX_RESOLUTION_4X4, 15, VL53L5CX_RANGING_MODE_CONTINUOUS);
+  VL53L5CX_Initialize(&Dev, VL53L5CX_RESOLUTION_8X8, 15, VL53L5CX_RANGING_MODE_CONTINUOUS);
  8000ff6:	f207 5054 	addw	r0, r7, #1364	@ 0x554
  8000ffa:	2301      	movs	r3, #1
  8000ffc:	220f      	movs	r2, #15
- 8000ffe:	2110      	movs	r1, #16
+ 8000ffe:	2140      	movs	r1, #64	@ 0x40
  8001000:	f005 fce6 	bl	80069d0 <VL53L5CX_Initialize>
   if (status > 0) return 2;
  8001004:	f507 5380 	add.w	r3, r7, #4096	@ 0x1000
