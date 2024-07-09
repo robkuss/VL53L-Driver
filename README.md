@@ -1,94 +1,111 @@
-# ToF
+# VL53L5CX Time of Flight Sensor Driver
 
+![ToF-Station](station.png)
 
+## Overview
 
-## Getting started
+Welcome to the VL53L5CX Time of Flight (ToF) Sensor Driver repository. This library allows users to interface with the VL53L5CX ToF sensor from STMicro Electronics. The driver enables the initialization, ranging, and data retrieval functionalities of the sensor.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+The library leverages the **Ultra Lite Driver (ULD)** from ST. For more details on the ULD, please refer to the [ST Ultra Lite Driver documentation](https://www.st.com/en/embedded-software/stsw-img023.html).
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+This project is designed for use with the **STM32 CubeIDE**, providing a seamless development experience for STM32 microcontrollers, such as the STM32 Nucleo-G474RETx.
 
-## Add your files
+## Features
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+- **Initialization**: Easily initialize the sensor with configurable resolution, frequency, and ranging mode.
+- **Start Ranging**: Begin the ranging process to collect distance measurements.
+- **Get Ranging Data**: Retrieve the ranging data from the sensor.
+- **Pixel Matrix**: Generate and manipulate a pixel matrix to represent the ranging data in either 4x4 or 8x8 resolution.
+- **Data Visualization**: Print the ranging data with brightness mapping for visual representation.
 
-```
-cd existing_repo
-git checkout -b current-branch-name
-git add .
-git commit -m "commit message"
-git tag -a v1.0.0 -m "1.0.0" [commit ID]
-git push --set-upstream origin current-branch-name
-```
+## Sensor Specifications
 
-## Integrate with your tools
+- **Resolution**: 4x4 or 8x8
+- **Field of View**:
+  - 45° horizontally and vertically
+  - 65° diagonally
+- **Distance Range**: 
+  - Minimum: 20 mm
+  - Maximum: 400 mm
+- **Frame Rate**: 60 Hz
 
-- [ ] [Set up project integrations](https://git.thm.de/micro-citicar/swtp-czekansky-ss24/tof/-/settings/integrations)
+## Pins
 
-## Collaborate with your team
+The VL53L5CX ToF sensor uses the following pins for communication:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+- **I2C Interface**:
+  - **SCL**: Serial Clock Line
+  - **SDA**: Serial Data Line
+- **GPIO**:
+  - **PWREN**: Power Enable
+  - **LPn**: Low Power Mode
+  - **I2C_RST**: I2C Reset
+- **NVIC**:
+  - **INT**: Interrupt
+- **Power Supply**:
+  - **IOVDD**: Power supply
+  - **AVDD**: Power supply
+  - **GND**: Ground
 
-## Test and Deploy
+## Functionalities
 
-Use the built-in continuous integration in GitLab.
+Here is a brief overview of the key functionalities provided by the VL53L5CX driver:
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing(SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+### Initialization
 
-***
+**Function**: `void VL53L5CX_Initialize(VL53L5CX_Configuration *p_dev, uint8_t resolution, uint8_t frequency_hz, uint8_t ranging_mode)`
 
-# Editing this README
+Initializes the VL53L5CX ToF sensor and configures its settings, including resolution, ranging frequency, and ranging mode. It must be called before starting the ranging process.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thank you to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### Start Ranging
 
-## Suggestions for a good README
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+**Function**: `void VL53L5CX_Start_Ranging(VL53L5CX_Configuration *p_dev)`
 
-## Name
-Choose a self-explaining name for your project.
+Starts the ranging process on the VL53L5CX ToF sensor. It initiates continuous measurements based on the previously configured settings.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### Get Ranging Data
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+**Function**: `void VL53L5CX_Get_Ranging_Data(VL53L5CX_Configuration *p_dev, VL53L5CX_ResultsData *p_results)`
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Retrieves the latest ranging data from the VL53L5CX ToF sensor and stores the results in the provided results data structure.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### Pixel Matrix
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+**Function**: `void VL53L5CX_Get_Pixel_Matrix(uint8_t mirrored, VL53L5CX_ResultsData *p_results)`
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Evaluates data from the sensor and populates the pixel matrix with that data. If `mirrored` is set to 1, it builds the pixel matrix horizontally mirrored.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Print Ranging Data
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+**Function**: `void VL53L5CX_Print_Ranging_Data(uint8_t mirrored, VL53L5CX_Configuration *p_dev, VL53L5CX_ResultsData *p_results)`
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Prints the ranging data from the VL53L5CX ToF sensor as a 2D grid to the UART. It formats the data to show distances in millimeters and uses ANSI control sequences to color-code the output based on the distance.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## Getting Started
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+1. **Clone the repository**:
+    ```sh
+    git clone git@git.thm.de:micro-citicar/swtp-czekansky-ss24/stations/tof-station/vl53l-driver-project.git
+    cd vl53l-driver-project
+    ```
 
-## License
-For open source projects, say how it is licensed.
+2. **Open the project in STM32 CubeIDE**:
+    - Open STM32 CubeIDE.
+    - Import the project by navigating to `File > Import > Existing Projects into Workspace`.
+    - Select the cloned repository directory.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+3. **Build and flash the project**:
+    - Build the project using the build button.
+    - Connect your STM32 microcontroller to your PC and flash the firmware.
+
+4. **Run the code**:
+    - Open a Serial Terminal in your STM32 environment
+    - Monitor the output to see the ranging data from the VL53L5CX sensor.
+
+To test the sensor effectively, you can use it with the [ToF Actor Station](https://git.thm.de/micro-citicar/swtp-czekansky-ss24/stations/tof-station/tof-actor-project).
+
+---
+
+For any questions or support, feel free to open an issue in this repository or contact [Robert Kuss](robert.kuss@mni.thm.de).
+
+Happy testing!
